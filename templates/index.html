@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predicción de Rotación de Empleados</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>📊 Predicción de Rotación de Empleados</h1>
+    <p class="subtitulo">Selecciona un empleado o introduce los datos manualmente para analizar su probabilidad de rotación.</p>
+
+    <!-- Selección de empleado -->
+    <div id="selectorEmpleado">
+        <label for="empleadoSelect">Empleado desde la base de datos:</label>
+        <select id="empleadoSelect">
+            <option value="">-- Selecciona un empleado --</option>
+        </select>
+        <button id="btnPredecirDB">Predecir desde BD</button>
+    </div>
+
+    <hr>
+
+    <!-- Formulario manual -->
+    <form id="formEmpleado">
+        <h3>O ingresa datos manualmente</h3>
+
+        <label>Edad:</label>
+        <input type="number" id="edad" required>
+
+        <label>Salario (€):</label>
+        <input type="number" id="salario" required>
+
+        <label>Años en la empresa:</label>
+        <input type="number" id="años_empresa" required>
+
+        <label>Nivel de satisfacción (0 a 1):</label>
+        <input type="number" id="satisfaccion" step="0.01" min="0" max="1" required>
+
+        <label>Número de proyectos:</label>
+        <input type="number" id="proyectos" required>
+
+        <label>Horas extra promedio por semana:</label>
+        <input type="number" id="sobretiempo" step="0.1" required>
+
+        <label>Evaluación de desempeño (0 a 1):</label>
+        <input type="number" id="evaluacion" step="0.01" min="0" max="1" required>
+
+        <button type="submit">Predecir Rotación</button>
+    </form>
+
+    <!-- Cargando -->
+    <div id="loading" class="oculto">
+        <div class="spinner"></div>
+        <p>Analizando datos del empleado...</p>
+    </div>
+
+    <!-- Resultado -->
+    <div id="resultado" class="oculto">
+        <h2>Resultado de Predicción</h2>
+        <p id="textoResultado"></p>
+        <canvas id="graficoRotacion" width="300" height="300"></canvas>
+        <button id="volverBtn">🔄 Analizar otro empleado</button>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
